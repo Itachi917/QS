@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>لوحة التحكم - إدارة الأسئلة</title>
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="bubbles">
+        <div class="bubble"></div><div class="bubble"></div><div class="bubble"></div>
+        <div class="bubble"></div><div class="bubble"></div><div class="bubble"></div>
+        <div class="bubble"></div>
+    </div>
+    
+    <!-- Login Screen -->
+    <div id="login-screen" class="screen active admin-container">
+        <h2>تسجيل الدخول للمشرفين</h2>
+        <input type="password" id="admin-password" placeholder="أدخل كلمة المرور (admin123)" class="input-field">
+        <button id="login-btn" class="btn primary-btn">دخول</button>
+        <p id="login-error" class="error-msg hidden">كلمة المرور خاطئة!</p>
+        <a href="index.html" class="back-link">العودة للعبة</a>
+    </div>
+
+    <!-- Admin Dashboard -->
+    <div id="dashboard-screen" class="screen admin-container">
+        <div class="admin-header">
+            <h2>إدارة الأسئلة</h2>
+            <a href="index.html" class="btn secondary-btn">العودة للعبة</a>
+        </div>
+        
+        <div class="admin-card">
+            <h3 id="form-title">إضافة سؤال جديد</h3>
+            <form id="question-form">
+                <input type="hidden" id="edit-index" value="-1">
+                <div class="form-group">
+                    <label>نص السؤال</label>
+                    <input type="text" id="q-text" required class="input-field">
+                </div>
+                <div class="form-group options-inputs">
+                    <label>الخيارات (اختر الإجابة الصحيحة بالضغط على الدائرة)</label>
+                    <div class="option-row">
+                        <input type="radio" name="correct-option" value="0" required checked>
+                        <input type="text" id="q-opt-0" placeholder="الخيار الأول" required class="input-field">
+                    </div>
+                    <div class="option-row">
+                        <input type="radio" name="correct-option" value="1">
+                        <input type="text" id="q-opt-1" placeholder="الخيار الثاني" required class="input-field">
+                    </div>
+                    <div class="option-row">
+                        <input type="radio" name="correct-option" value="2">
+                        <input type="text" id="q-opt-2" placeholder="الخيار الثالث" required class="input-field">
+                    </div>
+                    <div class="option-row">
+                        <input type="radio" name="correct-option" value="3">
+                        <input type="text" id="q-opt-3" placeholder="الخيار الرابع" required class="input-field">
+                    </div>
+                </div>
+                <button type="submit" id="save-btn" class="btn primary-btn">حفظ السؤال</button>
+                <button type="button" id="cancel-edit-btn" class="btn secondary-btn hidden">إلغاء التعديل</button>
+            </form>
+        </div>
+
+        <div class="admin-card">
+            <h3>قائمة الأسئلة</h3>
+            <button id="load-defaults-btn" class="btn secondary-btn" style="margin-bottom: 15px; font-size: 0.9rem;">تحميل أسئلة افتراضية</button>
+            <div id="questions-list" class="questions-list">
+                <!-- Injected via JS -->
+            </div>
+        </div>
+    </div>
+
+    <script src="admin.js"></script>
+</body>
+</html>

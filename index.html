@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>لعبة أعماق البحار - مسابقة ثقافية</title>
+    <!-- Google Fonts for Arabic Typography -->
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div id="confetti-container"></div>
+    <div class="bubbles">
+        <div class="bubble"></div><div class="bubble"></div><div class="bubble"></div>
+        <div class="bubble"></div><div class="bubble"></div><div class="bubble"></div>
+        <div class="bubble"></div>
+    </div>
+    
+    <div class="app-container">
+        <!-- Start Screen -->
+        <div id="start-screen" class="screen active">
+            <img src="assets/fish_ask.png" alt="السمكة الفضولية" class="mascot floating">
+            <h1>لعبة أعماق البحار</h1>
+            <p>هل أنت مستعد لاختبار معلوماتك؟</p>
+            <button id="start-btn" class="btn primary-btn">ابدأ اللعب</button>
+            <a href="admin.html" class="admin-link">لوحة التحكم (للمشرفين)</a>
+        </div>
+
+        <!-- Quiz Screen -->
+        <div id="quiz-screen" class="screen">
+            <div class="header">
+                <div class="score-display">النقاط: <span id="score">0</span></div>
+                <div class="timer">
+                    <svg viewBox="0 0 100 100">
+                        <circle cx="50" cy="50" r="45" />
+                        <path id="timer-path" stroke-dasharray="283" stroke-dashoffset="0" d="
+                            M 50, 50
+                            m -45, 0
+                            a 45,45 0 1,0 90,0
+                            a 45,45 0 1,0 -90,0
+                        "></path>
+                    </svg>
+                    <span id="time-text">15</span>
+                </div>
+            </div>
+            <div class="progress-bar"><div id="progress-fill"></div></div>
+            <div class="main-content">
+                <div class="character-container">
+                    <img id="character" src="assets/fish_ask.png" alt="السمكة" class="mascot floating">
+                </div>
+                <div class="question-card">
+                    <h2 id="question-text">نص السؤال يظهر هنا...</h2>
+                    <div id="feedback-message" class="hidden"></div>
+                </div>
+            </div>
+            <div class="options-grid" id="options-container">
+                <!-- Options injected by JS -->
+            </div>
+            <button id="next-btn" class="btn secondary-btn hidden" style="width: 100%; margin-top: 10px;">التالي</button>
+        </div>
+
+        <!-- Result Screen -->
+        <div id="result-screen" class="screen">
+            <img src="assets/fish_correct.png" alt="السمكة الذكية" class="mascot floating">
+            <h2>انتهت اللعبة!</h2>
+            <div class="final-score" style="font-size: 1.5rem; margin-bottom: 20px;">
+                لقد أجبت بشكل صحيح على <span id="final-score">0</span> من أصل <span id="total-questions">0</span> أسئلة.
+            </div>
+            <button id="restart-btn" class="btn primary-btn">العب مرة أخرى</button>
+            <a href="index.html" class="btn secondary-btn">الرئيسية</a>
+        </div>
+    </div>
+
+    <!-- External script for Confetti -->
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
